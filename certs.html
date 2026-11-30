@@ -2,7 +2,7 @@
 <html>
 
 <head>
-<title>My Website Project</title>
+<title>EPQ</title>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
@@ -418,14 +418,14 @@ body{
 </a>
 
 
-  </style>
+</style>
 
 
 </head>
 
 <body>
 <nav>
-      <div class="container nav-content">
+    <div class="container nav-content">
       <div class="logo">HM</div>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
@@ -477,6 +477,113 @@ body{
 
         </div>
 
+<div class="hero-image">
+    <a href="images/epqprev.png" target="_blank">
+        <img src="images/epqprev.png" alt="Preview">
+<p>Click to view in full screen<p>
+    </a>
 
-  </body>
+</div>
+
+</a>       
+ </div>
+
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="card-grid">
+
+        <div class="glass-card">
+            <h3>Project Overview</h3>
+
+            <p>
+My EPQ involved me finding a topic/area that was of interest to me and coming up with intial ideas for my project and trying to pan out where it will end up, i approched this is many ways such as brainstorming and mindmapping
+				I learned numerous transferable skills throughout this project including time managment, research, report writting, referncing and much more. As part of this project i carried out the inittal research havard referencing , a source analysis table, gantt chat for project/time managment and produced the final 5000 word report that can be viewed at the top of this page            </p>
+        </div>
+
+        <div class="glass-card">
+            <h3>Technologies Used</h3>
+
+            <div class="tech-grid">
+                <span>MS Word</span>
+                <span>Research</span>
+                <span>Havard Referncing</span>
+            
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="glass-card features">
+
+        <h3>Key Features</h3>
+
+        <div class="feature-grid">
+
+            <div>->Effective Report</div>
+            <div>->Accurate</div>
+            <div>->Provides a Clear Vision</div>
+
+            <div>->Havard Referncing</div>
+            <div>->Great Detail</div>
+            
+        </div>
+
+    </section>
+
+<section class="project-gallery">
+  <h2>Project Gallery</h2>
+
+  <div class="viewer">
+    <button class="arrow prev" onclick="changeSlide(-1)" aria-label="Previous">&#10094;</button>
+    <img id="main-display" src="images/epqprev.png" alt="Project Preview">
+    <button class="arrow next" onclick="changeSlide(1)" aria-label="Next">&#10095;</button>
+    <p id="caption">Project Preview</p>
+  </div>
+
+  <div class="thumbnails">
+    <img src="images/epqprev.png" alt="Project Preview " class="thumb active" onclick="setSlide(0)">
+    <img src="images/gantt.png" alt="Gantt Chart" class="thumb" onclick="setSlide(1)">
+    <img src="images/structure.png" alt="Intial Structure/Ideas" class="thumb" onclick="setSlide(2)">
+
+  </div>
+</section>
+
+
+</div>
+<script>
+const slides = [
+  { src: 'images/epqprev.png', caption: 'Preview' },
+  { src: 'images/gantt.png', caption: 'Gantt Chart' },
+  { src: 'images/structure.png', caption: 'Intial Structure/Ideas' },
+  
+];
+
+let index = 0;
+
+const mainImg = document.getElementById('main-display');
+const captionText = document.getElementById('caption');
+const thumbs = document.querySelectorAll('.thumb');
+
+function render() {
+  mainImg.src = slides[index].src;
+  captionText.textContent = slides[index].caption;
+  
+  thumbs.forEach((t, i) => {
+    t.classList.toggle('active', i === index);
+  });
+}
+
+function changeSlide(direction) {
+  index = (index + direction + slides.length) % slides.length;
+  render();
+}
+
+function setSlide(i) {
+  index = i;
+  render();
+}
+</script>
+</body>
 </html>
