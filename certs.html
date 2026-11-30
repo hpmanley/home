@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certifications | Hayden Manley</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #050816;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: 100%; max-width: 1200px; margin: auto; padding: 0 22px; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background: rgba(5, 8, 22, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-content {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo { font-size: 1.6rem; font-weight: 700; color: #8b5cf6; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a { color: #cbd5e1; font-size: .92rem; transition: color .3s ease; }
+    .nav-links a:hover, .nav-links a.active { color: #8b5cf6; }
+
+    .page-header {
+      padding: 95px 0 55px;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(139,92,246,.24), transparent 36%),
+        radial-gradient(circle at 5% 90%, rgba(59,130,246,.13), transparent 34%);
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: #a78bfa;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.15; margin: 12px 0 18px; }
+    h1 span { color: #8b5cf6; }
+
+    .intro {
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: auto;
+      font-size: 1rem;
+    }
+
+    main { padding: 28px 0 95px; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.65rem;
+      margin-bottom: 35px;
+    }
+
+    .section-heading span { color: #8b5cf6; }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 25px;
+      border-radius: 22px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      backdrop-filter: blur(10px);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-6px);
+      border-color: #334155;
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    }
+
+    .cert-logo {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+      margin: 0 18px 0 0;
+      float: left;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .cert-logo img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .logo-placeholder {
+      color: #64748b;
+      font-size: .85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .cert-type {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 5px 11px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: rgba(139,92,246,.14);
+      border: 1px solid rgba(139,92,246,.22);
+      color: #c4b5fd;
+      font-size: .76rem;
+      font-weight: 500;
+    }
+
+    .cert-card h3 { font-size: 1.18rem; line-height: 1.4; margin-bottom: 3px; }
+    .issuer { color: #8b5cf6; font-weight: 600; font-size: .93rem; }
+    .cert-date { color: #94a3b8; font-size: .9rem; margin: 3px 0 18px; }
+    .description { clear: both; color: #94a3b8; font-size: .95rem; padding-top: 18px; }
+
+    .cert-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid #1e293b;
+    }
+
+    .cert-link {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: #8b5cf6;
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 600;
+      transition: all .3s ease;
+    }
+
+    .cert-link:hover {
+      background: #06b6d4;
+      color: #001018;
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(6,182,212,.35);
+    }
+
+    .no-link { color: #94a3b8; font-size: .8rem; }
+
+    footer {
+      padding: 28px 0 40px;
+      text-align: center;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,.08);
+      font-size: .85rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #8b5cf6;
+      color: #fff;
+      border: 1px solid #a78bfa;
+      border-radius: 50%;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(124,58,237,.45);
+      transition: all .3s ease;
+      z-index: 999;
+    }
+
+    .back-to-top:hover {
+      background: #06b6d4;
+      color: #001018;
+      border-color: #67e8f9;
+      transform: translateY(-5px) scale(1.08);
+      box-shadow: 0 0 25px rgba(6,182,212,.45);
+    }
+
+    @media (max-width: 650px) {
+      .nav-content { flex-direction: column; justify-content: center; padding: 13px 0; }
+      .nav-links { justify-content: center; gap: 10px 15px; }
+      .nav-links a { font-size: .82rem; }
+      .page-header { padding: 65px 0 40px; }
+      main { padding-top: 40px; }
+      .cert-card { padding: 21px; }
+      .cert-logo { width: 68px; height: 68px; margin-right: 14px; }
+      .back-to-top { width: 45px; height: 45px; right: 18px; bottom: 18px; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <nav>
+    <div class="container nav-content">
+      <a class="logo" href="index.html">HM</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a class="active" href="cs.html">Certifications</a></li>
+        <li><a href="contact2.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Professional Development</p>
+      <h1>My <span>Certifications</span></h1>
+      <p class="intro">
+        A collection of certifications and professional training that demonstrate
+        my continued development in networking, cybersecurity and IT.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-heading"><span>🏅</span> Qualifications &amp; Certificates</h2>
+
+    <div class="cert-grid">
+
+      <!-- CERTIFICATE CARD TEMPLATE
+           Copy this entire article for each new certificate.
+           Put the logo in images/certificates/ and update the image path.
+           Replace the # in the verification link with the certificate URL.
+      -->
+      <article class="cert-card">
+        <div class="cert-logo">
+          <!-- Example: <img src="images/certificates/cisco-logo.png" alt="Cisco logo"> -->
+          <span class="logo-placeholder">Add certificate / company logo</span>
+        </div>
+        <span class="cert-type">Networking</span>
+        <h3>Certificate Name</h3>
+        <p class="issuer">Awarding Organisation</p>
+        <p class="cert-date">Date achieved: Month Year</p>
+        <p class="description">
+          Add a short description of the certification, what it covers and the
+          knowledge or skills demonstrated.
+        </p>
+        <div class="cert-footer">
+          <!-- Replace # with a certificate verification URL, or remove this link. -->
+          <a class="cert-link" href="#" target="_blank" rel="noopener">View Certificate</a>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-logo">
+          <span class="logo-placeholder">Add certificate / company logo</span>
+        </div>
+        <span class="cert-type">Cybersecurity</span>
+        <h3>Certificate Name</h3>
+        <p class="issuer">Awarding Organisation</p>
+        <p class="cert-date">Date achieved: Month Year</p>
+        <p class="description">
+          Add a short description of the certification, what it covers and the
+          knowledge or skills demonstrated.
+        </p>
+        <div class="cert-footer">
+          <a class="cert-link" href="#" target="_blank" rel="noopener">View Certificate</a>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-logo">
+          <span class="logo-placeholder">Add certificate / company logo</span>
+        </div>
+        <span class="cert-type">IT &amp; Systems</span>
+        <h3>Certificate Name</h3>
+        <p class="issuer">Awarding Organisation</p>
+        <p class="cert-date">Date achieved: Month Year</p>
+        <p class="description">
+          Add a short description of the certification, what it covers and the
+          knowledge or skills demonstrated.
+        </p>
+        <div class="cert-footer">
+          <a class="cert-link" href="#" target="_blank" rel="noopener">View Certificate</a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Hayden Manley. All rights reserved.</div>
+  </footer>
+
+  <a href="#top" class="back-to-top" aria-label="Back to top"><span>↑</span></a>
+</body>
+</html>
